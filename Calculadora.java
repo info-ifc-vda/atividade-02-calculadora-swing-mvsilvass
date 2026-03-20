@@ -434,6 +434,10 @@ public class Calculadora extends javax.swing.JFrame {
         String userInput = this.display.getText();
         String[] input = userInput.split("(?<=[-+*/])|(?=[-+*/])");
         List<String> list = new ArrayList<>(Arrays.asList(input));
+        
+        if(list.getFirst().equals("-")){
+            list.addFirst("0");
+        }
 
         if (list.size() >= 3) {
             for (int i = 0; i < list.size(); i++) {
@@ -443,7 +447,7 @@ public class Calculadora extends javax.swing.JFrame {
 
                     int result = list.get(i).equals("*") ? multiplication(num1, num2)
                             : division(num1, num2);
-
+                   
                     list.set(i, String.valueOf(result));
                     list.remove(i + 1);
                     list.remove(i - 1);
@@ -452,7 +456,7 @@ public class Calculadora extends javax.swing.JFrame {
             }
 
             for (int i = 0; i < list.size(); i++) {
-                if (!Character.isDigit(input[i].charAt(0))) {
+                if (!Character.isDigit(list.get(i).charAt(0))) {
                     int num1 = Integer.parseInt(list.get(i - 1));
                     int num2 = Integer.parseInt(list.get(i + 1));
 
